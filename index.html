@@ -1,471 +1,383 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Evelyn (Yawen) Zhang</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evelyn (Yawen) Zhang</title>
+  <meta name="description" content="Evelyn (Yawen) Zhang, Master of Management in Analytics student at McGill University. Data analytics, business intelligence and operations analytics." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-condensed@5/600.css" />
+  <style>
+    :root {
+      --paper: #f4f6f8;
+      --surface: #ffffff;
+      --ink: #1c2a44;
+      --muted: #56637a;
+      --rule: #d8dee6;
+      --accent: #1f6f78;
+      --marker: #f2c14e;
+      --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --display: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+    }
 
-    <style>
-      /* ============================================================
-       BASIC STYLES
-       ============================================================ */
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-      body {
-        font-family: Arial, Helvetica, sans-serif;
-        color: #222;
-        background: #f7f7f7;
-        line-height: 1.5;
-      }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
-      .container {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
+    body {
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
 
-      /* ---------- HEADER (photo + name + subheading) ---------- */
-      header {
-        text-align: center;
-        margin-bottom: 30px;
-      }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--marker); outline-offset: 3px; border-radius: 2px; }
 
-      .photo {
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        border: 2px solid #ddd;
-        margin: 0 auto 16px;
-        display: block;
-        object-fit: cover;
-        object-position: 50% 24%;
-      }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 
-      header h1 {
-        font-size: 28px;
-        margin-bottom: 6px;
-      }
+    /* Navigation */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(244, 246, 248, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 24px; }
+    .nav-name { font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
+    .nav ul { display: flex; gap: 22px; list-style: none; font-size: 15px; }
+    .nav ul a { color: var(--muted); text-decoration: none; }
+    .nav ul a:hover { color: var(--ink); }
 
-      header p {
-        font-size: 16px;
-        color: #555;
-      }
+    /* Hero */
+    .hero { padding: 72px 0 40px; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: center; }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(44px, 6.4vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
+    .hero h1 .alt { display: block; color: var(--muted); font-size: 0.5em; letter-spacing: 0; margin-top: 10px; }
+    .role { margin-top: 22px; font-size: 20px; font-weight: 500; }
+    .intro { margin-top: 14px; max-width: 60ch; color: var(--muted); }
+    .tools { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; font-size: 14px; }
+    .tools li { padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); }
+    .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 6px;
+      font-size: 15px; font-weight: 500; text-decoration: none;
+      border: 1px solid var(--ink);
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-ghost { color: var(--ink); background: transparent; }
+    .btn-ghost:hover { background: var(--surface); color: var(--ink); }
+    .portrait {
+      width: 280px; height: 340px; object-fit: cover; object-position: 50% 18%;
+      border-radius: 10px; background: #fff; border: 1px solid var(--rule);
+    }
 
-      .header-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px 16px;
-        margin-top: 12px;
-        font-size: 14px;
-      }
+    /* Path: the one memorable element, a dated axis of milestones */
+    .path { padding: 8px 0 64px; }
+    .path h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .axis { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); padding-top: 26px; }
+    .axis::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 30px; height: 2px;
+      background: var(--ink); transform-origin: left; animation: draw 1.1s ease-out both;
+    }
+    .axis li { position: relative; padding: 22px 14px 0 0; font-size: 14px; line-height: 1.4; }
+    .axis li::before {
+      content: ""; position: absolute; top: -1px; left: 0; width: 10px; height: 10px;
+      border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
+    }
+    .axis time { display: block; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+    .axis strong { font-weight: 600; }
+    @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-      .header-links a {
-        color: #2c3e50;
-      }
+    /* Sections */
+    section.block { padding: 64px 0; border-top: 1px solid var(--rule); }
+    .block-head { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
+    .block h2 { font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.15; }
+    .block-lede { color: var(--muted); margin-top: 8px; font-size: 15px; max-width: 24ch; }
 
-      /* ---------- TABS ---------- */
-      .tabs {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
+    /* Projects */
+    .featured {
+      background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--marker);
+      border-radius: 8px; padding: 28px 30px; margin-bottom: 28px;
+    }
+    .badge { display: inline-block; font-size: 13px; font-weight: 600; background: var(--marker); color: var(--ink); padding: 2px 10px; border-radius: 4px; }
+    .featured h3 { font-size: 24px; margin-top: 12px; line-height: 1.25; }
+    .featured p { margin-top: 10px; color: var(--muted); max-width: 64ch; }
+    .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+    .meta span + span::before { content: "/"; margin: 0 8px; color: var(--rule); }
+    .proj-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 500; }
 
-      .tab-button {
-        padding: 10px 18px;
-        border: 1px solid #ccc;
-        background: #fff;
-        cursor: pointer;
-        font-size: 15px;
-        border-radius: 4px;
-      }
+    .proj-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+    .proj-list li { padding: 20px 0; border-bottom: 1px solid var(--rule); }
+    .proj-list h3 { font-size: 18px; line-height: 1.3; }
+    .proj-list p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+    .proj-list .meta { margin-top: 8px; font-size: 13px; }
+    .proj-list .proj-link { margin-top: 8px; font-size: 14px; }
+    .note { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); font-style: italic; }
 
-      .tab-button:hover {
-        border-color: #2c3e50;
-      }
+    /* Rows: experience and education */
+    .rows { list-style: none; }
+    .rows li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .rows li:first-child { padding-top: 0; }
+    .rows time { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .rows h3 { font-size: 18px; line-height: 1.3; }
+    .org { color: var(--muted); font-size: 15px; }
+    .rows p { margin-top: 6px; font-size: 15px; max-width: 66ch; }
 
-      .tab-button.active {
-        background: #2c3e50;
-        color: #fff;
-        border-color: #2c3e50;
-      }
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; }
+    .skills h3 { font-size: 15px; font-weight: 600; color: var(--accent); }
+    .skills p { margin-top: 4px; font-size: 15px; }
 
-      /* ---------- TAB CONTENT ---------- */
-      .tab-content {
-        display: none;
-      }
+    /* Contact */
+    .contact p { max-width: 56ch; }
+    .contact dl { margin-top: 20px; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; font-size: 16px; }
+    .contact dt { color: var(--muted); }
 
-      .tab-content.active {
-        display: block;
-      }
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); }
 
-      .panel {
-        background: #fff;
-        border: 1px solid #eee;
-        border-radius: 6px;
-        padding: 24px;
-      }
+    @media (max-width: 860px) {
+      .nav ul { display: none; }
+      .hero { padding-top: 40px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .portrait { order: -1; width: 160px; height: 190px; }
+      .axis { grid-template-columns: 1fr; padding-top: 0; padding-left: 22px; }
+      .axis::before { left: 4px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; transform-origin: top; animation-name: drawv; }
+      .axis li { padding: 0 0 18px 6px; }
+      .axis li::before { left: -22px; top: 5px; }
+      .block-head { grid-template-columns: 1fr; gap: 20px; }
+      .block-lede { max-width: none; }
+      .proj-list, .skills { grid-template-columns: 1fr; }
+      .rows li { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @keyframes drawv { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-      .panel h2 {
-        font-size: 21px;
-        margin-bottom: 14px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .axis::before { animation: none; }
+    }
+  </style>
+</head>
 
-      .panel-intro {
-        color: #555;
-        margin-bottom: 20px;
-      }
-
-      /* ---------- EDUCATION & EXPERIENCE ---------- */
-      .resume-list {
-        display: grid;
-        gap: 18px;
-      }
-
-      .resume-item {
-        padding-bottom: 18px;
-        border-bottom: 1px solid #eee;
-      }
-
-      .resume-item:last-child {
-        padding-bottom: 0;
-        border-bottom: 0;
-      }
-
-      .resume-heading {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        margin-bottom: 4px;
-      }
-
-      .resume-heading h3 {
-        font-size: 17px;
-      }
-
-      .date {
-        color: #555;
-        font-size: 14px;
-        white-space: nowrap;
-      }
-
-      .organization {
-        color: #555;
-        font-size: 14px;
-        margin-bottom: 8px;
-      }
-
-      .resume-item p:last-child {
-        font-size: 14px;
-        color: #555;
-      }
-
-      /* ---------- PROJECT CARDS (3-column grid) ---------- */
-      .cards {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-
-      .card {
-        border: 1px solid #eee;
-        border-radius: 6px;
-        overflow: hidden;
-        background: #fff;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .card-photo {
-        height: 120px;
-        background: #e7ebee;
-        border-bottom: 1px dashed #aaa;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #526270;
-        font-size: 22px;
-        font-weight: bold;
-        line-height: 1.25;
-        text-align: center;
-        padding: 12px;
-      }
-
-      .card-text {
-        padding: 14px;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-      }
-
-      .card-text h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-
-      .card-text p {
-        font-size: 14px;
-        color: #555;
-        margin-bottom: 12px;
-      }
-
-      .project-link {
-        color: #2c3e50;
-        font-size: 14px;
-        font-weight: bold;
-        margin-top: auto;
-      }
-
-      .card-text .card-note {
-        color: #888;
-        font-size: 12px;
-        margin-top: auto;
-      }
-
-      /* ---------- SKILLS & CONTACT ---------- */
-      .skill-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-      }
-
-      .skill-group {
-        padding: 16px;
-        border: 1px solid #eee;
-        border-radius: 6px;
-      }
-
-      .skill-group h3 {
-        font-size: 16px;
-        margin-bottom: 6px;
-      }
-
-      .skill-group p,
-      .contact-list p {
-        color: #555;
-        font-size: 14px;
-      }
-
-      .contact-list {
-        display: grid;
-        gap: 10px;
-      }
-
-      .contact-list a {
-        color: #2c3e50;
-      }
-
-      /* ---------- MOBILE ---------- */
-      @media (max-width: 640px) {
-        .container {
-          padding: 28px 16px;
-        }
-
-        .tab-button {
-          flex: 1 1 calc(50% - 10px);
-          padding: 9px 10px;
-        }
-
-        .cards,
-        .skill-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .resume-heading {
-          display: block;
-        }
-
-        .date {
-          display: block;
-          margin-top: 3px;
-          white-space: normal;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="container">
-      <!-- ============================================================
-         HEADER: photo, name, experiences
-         ============================================================ -->
-      <header>
-        <img
-          src="assets/evelyn-zhang-photo.png"
-          class="photo"
-          alt="Professional portrait of Evelyn Zhang"
-        />
-
-        <h1>Evelyn (Yawen) Zhang</h1>
-        <p>SQL · Python · Machine Learning · NLP · LLMs · Optimization</p>
-        <div class="header-links">
-          <a href="mailto:yawen0923qwq@gmail.com">yawen0923qwq@gmail.com</a>
-          <a href="tel:+15148060923">514-806-0923</a>
-          <a href="https://www.linkedin.com/in/evelyn-zhang-2003-sep23/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/EvaXZhang" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </header>
-
-      <!-- ============================================================
-         TABS
-         ============================================================ -->
-      <div class="tabs" role="tablist" aria-label="Portfolio sections">
-        <button class="tab-button active" onclick="showTab('about', this)">About Me</button>
-        <button class="tab-button" onclick="showTab('education', this)">Education</button>
-        <button class="tab-button" onclick="showTab('experience', this)">Experience</button>
-        <button class="tab-button" onclick="showTab('projects', this)">Projects</button>
-        <button class="tab-button" onclick="showTab('skills', this)">Skills</button>
-        <button class="tab-button" onclick="showTab('contact', this)">Contact</button>
-      </div>
-
-      <!-- ---------- TAB 1: ABOUT ME ---------- -->
-      <div id="about" class="tab-content active">
-        <div class="panel">
-          <h2>About Me</h2>
-          <p>
-            I am a Master of Management in Analytics student at McGill University with
-            experience in financial analysis, applied research, machine learning,
-            optimization, and data-driven decision support. I am interested in using
-            financial reasoning, statistical analysis, and technology to solve practical
-            business problems and translate complex data into clear, decision-ready insights.
-          </p>
-        </div>
-      </div>
-
-      <!-- ---------- TAB 2: EDUCATION ---------- -->
-      <div id="education" class="tab-content">
-        <div class="panel">
-          <h2>Education</h2>
-          <div class="resume-list">
-            <article class="resume-item">
-              <div class="resume-heading"><h3>Master of Management in Analytics</h3><span class="date">Jul 2026 – Present</span></div>
-              <p class="organization">McGill University — Desautels Faculty of Management · Montreal, QC</p>
-            </article>
-            <article class="resume-item">
-              <div class="resume-heading"><h3>Bachelor of Commerce</h3><span class="date">Aug 2023 – May 2026</span></div>
-              <p class="organization">McGill University — Business Analytics and Finance · Montreal, QC</p>
-              <p>
-                GPA: 3.87/4.00; Robert Bruce Scholarship (2025); Dean's Honour List.<br />
-                Relevant Coursework: Probability, Business Statistics, Data Handling and Coding for Analytics, and Optimization.
-              </p>
-            </article>
-            <article class="resume-item">
-              <div class="resume-heading"><h3>Exchange Program</h3><span class="date">Jan 2025 – May 2025</span></div>
-              <p class="organization">Nanyang Technological University — Nanyang Business School · Singapore</p>
-              <p>Exchange GPA: 4.72/5.00.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <!-- ---------- TAB 3: EXPERIENCE ---------- -->
-      <div id="experience" class="tab-content">
-        <div class="panel">
-          <h2>Experience</h2>
-          <div class="resume-list">
-            <article class="resume-item">
-              <div class="resume-heading"><h3>Research Assistant — Prof. Han</h3><span class="date">Mar 2026 – Present</span></div>
-              <p class="organization">McGill University · Montreal, QC</p>
-              <p>Clean and analyze AI-generated conversations and survey responses in Python, apply structured coding and reliability checks, and support text-based measures for statistical analysis.</p>
-            </article>
-            <article class="resume-item">
-              <div class="resume-heading"><h3>Group Insurance Business Intern</h3><span class="date">May 2026 – Jun 2026</span></div>
-              <p class="organization">CITIC-Prudential Life Insurance Company Limited · Tianjin, China</p>
-              <p>Built Excel reimbursement ledgers and reconciled five years of enrollment records, flagging discrepancies, employee changes, and missing supporting materials.</p>
-            </article>
-            <article class="resume-item">
-              <div class="resume-heading"><h3>Undergraduate Research Assistant — Prof. Zavosh</h3><span class="date">Sep 2025 – Mar 2026</span></div>
-              <p class="organization">McGill University — Integrated Management Student Fellowship · Montreal, QC</p>
-              <p>Studied corporate acquisitions, capital allocation, and managerial incentives, and standardized executive-level data collected from company filings and regulatory sources.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <!-- ---------- TAB 4: PROJECTS ---------- -->
-      <div id="projects" class="tab-content">
-        <div class="cards">
-          <article class="card">
-            <div class="card-photo">GenAI · AWS</div>
-            <div class="card-text"><h3>Return Intelligence (Hackathon, 2nd Place)</h3><p>Team prototype for the McGill BSRM × ALDO Retail GenAI Hackathon: a multi-agent system on Amazon Bedrock that processes shoe returns, recommends exchanges, and flags unusual complaint patterns.</p><a class="project-link" href="https://github.com/EvaXZhang/return-intelligence-hackathon" target="_blank" rel="noopener">View on GitHub →</a></div>
-          </article>
-          <article class="card">
-            <div class="card-photo">MLOps · Team Project</div>
-            <div class="card-text"><h3>Student Dropout Prediction System</h3><p>Team project turning a dropout-prediction model into an end-to-end ML system with a training pipeline, model registry, containerized API, and drift monitoring.</p><a class="project-link" href="https://github.com/chuyu-xu/INSY674-Student-Dropout-Prediction" target="_blank" rel="noopener">View on GitHub →</a></div>
-          </article>
-          <article class="card">
-            <div class="card-photo">Optimization · Gurobi</div>
-            <div class="card-text"><h3>Best Timetable Generator</h3><p>Built an optimization tool that generates conflict-free schedules from timetable data and student preferences.</p><a class="project-link" href="https://github.com/EvaXZhang/Project_Best-Timetable-Generator-for-NTU-Students" target="_blank" rel="noopener">View on GitHub →</a></div>
-          </article>
-          <article class="card">
-            <div class="card-photo">Predictive Analytics</div>
-            <div class="card-text"><h3>Airbnb Pricing Analysis</h3><p>Evaluated regression, tree-based, and boosting models to identify key drivers of short-term rental prices.</p><p class="card-note">Course project · report available on request</p></div>
-          </article>
-          <article class="card">
-            <div class="card-photo">Data Engineering · Markets</div>
-            <div class="card-text"><h3>Reddit &amp; Bitcoin Analysis</h3><p>Combined Reddit sentiment with market data to study relationships with short-term Bitcoin returns.</p><p class="card-note">Course project · report available on request</p></div>
-          </article>
-          <article class="card">
-            <div class="card-photo">Machine Learning</div>
-            <div class="card-text"><h3>Kickstarter Success Analysis</h3><p>Developed a launch-time classification model and used clustering to identify distinct project profiles.</p><a class="project-link" href="https://github.com/EvaXZhang/kickstarter-success-prediction" target="_blank" rel="noopener">View on GitHub →</a></div>
-          </article>
-          <article class="card">
-            <div class="card-photo">Finance · Strategy</div>
-            <div class="card-text"><h3>PwC Integration Project</h3><p>Analyzed market, competitive, and cultural factors and developed strategic integration recommendations.</p><p class="card-note">Course project · report available on request</p></div>
-          </article>
-        </div>
-      </div>
-
-      <!-- ---------- TAB 5: SKILLS ---------- -->
-      <div id="skills" class="tab-content">
-        <div class="panel">
-          <h2>Skills</h2>
-          <div class="skill-grid">
-            <div class="skill-group"><h3>Programming</h3><p>Python, SQL</p></div>
-            <div class="skill-group"><h3>Libraries &amp; Tools</h3><p>Pandas, NumPy, PyTorch, NLTK, Matplotlib, Excel, Gurobi, AWS Bedrock, Streamlit, Docker</p></div>
-            <div class="skill-group"><h3>Analytics</h3><p>Statistical Modeling, Machine Learning, Regression, Classification, NLP, Optimization</p></div>
-            <div class="skill-group"><h3>Languages</h3><p>Mandarin (Native), English (Fluent), French (Intermediate)</p></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ---------- TAB 6: CONTACT ---------- -->
-      <div id="contact" class="tab-content">
-        <div class="panel">
-          <h2>Contact</h2>
-          <p class="panel-intro">I am interested in opportunities across finance, business analytics, and data analytics.</p>
-          <div class="contact-list">
-            <p><strong>Email:</strong> <a href="mailto:yawen0923qwq@gmail.com">yawen0923qwq@gmail.com</a></p>
-            <p><strong>Phone:</strong> <a href="tel:+15148060923">514-806-0923</a></p>
-            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/evelyn-zhang-2003-sep23/" target="_blank" rel="noopener">View profile</a></p>
-            <p><strong>GitHub:</strong> <a href="https://github.com/EvaXZhang" target="_blank" rel="noopener">EvaXZhang</a></p>
-          </div>
-        </div>
-      </div>
+<body>
+  <nav class="nav" aria-label="Sections">
+    <div class="wrap">
+      <a class="nav-name" href="#top">Evelyn (Yawen) Zhang</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <!-- ============================================================
-       SIMPLE TAB SWITCHING SCRIPT
-       ============================================================ -->
-    <script>
-      function showTab(id, button) {
-        document.querySelectorAll(".tab-content").forEach(function (el) {
-          el.classList.remove("active");
-        });
+  <main id="top">
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Evelyn Zhang<span class="alt">(Yawen Zhang)</span></h1>
+          <p class="role">Master of Management in Analytics, McGill University</p>
+          <p class="intro">
+            I have a background in business analytics and finance, and experience in applied research,
+            machine learning, optimization, and data-driven decision support. I enjoy turning business
+            questions into clear analyses, dashboards, and decision-ready insights that help teams
+            improve how they operate.
+          </p>
+          <ul class="tools" aria-label="Core skills">
+            <li>SQL</li><li>Python</li><li>Machine Learning</li><li>NLP</li><li>LLMs</li><li>Optimization</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:yawen0923qwq@gmail.com">Email me</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/evelyn-zhang-2003-sep23/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/EvaXZhang" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+        <img class="portrait" src="assets/evelyn-zhang-photo.png" alt="Portrait of Evelyn Zhang" />
+      </div>
+    </header>
 
-        document.querySelectorAll(".tab-button").forEach(function (btn) {
-          btn.classList.remove("active");
-        });
+    <section class="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <h2 id="path-title">Milestones</h2>
+        <ol class="axis">
+          <li><time>Aug 2023</time><strong>Bachelor of Commerce</strong><br />McGill, Business Analytics and Finance</li>
+          <li><time>Jan 2025</time><strong>Exchange semester</strong><br />Nanyang Technological University</li>
+          <li><time>Mar 2026</time><strong>Research assistant</strong><br />AI and text data, McGill</li>
+          <li><time>May 2026</time><strong>Group insurance intern</strong><br />CITIC-Prudential Life</li>
+          <li><time>Jul 2026</time><strong>Master of Management in Analytics</strong><br />McGill Desautels</li>
+        </ol>
+      </div>
+    </section>
 
-        document.getElementById(id).classList.add("active");
-        button.classList.add("active");
-      }
-    </script>
-  </body>
+    <section class="block" id="projects">
+      <div class="wrap block-head">
+        <div>
+          <h2>Projects</h2>
+          <p class="block-lede">Business questions answered with data, models and optimization.</p>
+        </div>
+        <div>
+          <article class="featured">
+            <span class="badge">2nd place</span>
+            <h3>Return Intelligence: AI-assisted retail returns</h3>
+            <p>
+              Team prototype for the McGill BSRM × ALDO Retail GenAI Hackathon: a multi-agent system on
+              Amazon Bedrock that processes shoe returns, recommends exchanges, and flags unusual
+              complaint patterns.
+            </p>
+            <p class="meta"><span>Generative AI</span><span>Amazon Bedrock</span><span>Streamlit</span></p>
+            <a class="proj-link" href="https://github.com/EvaXZhang/return-intelligence-hackathon" target="_blank" rel="noopener">View code on GitHub</a>
+          </article>
+
+          <ul class="proj-list">
+            <li>
+              <h3>Student Dropout Prediction System</h3>
+              <p>Team project turning a dropout-prediction model into an end-to-end ML system with a training pipeline, model registry, containerized API, and drift monitoring.</p>
+              <p class="meta"><span>MLOps</span><span>Team project</span></p>
+              <a class="proj-link" href="https://github.com/chuyu-xu/INSY674-Student-Dropout-Prediction" target="_blank" rel="noopener">View code on GitHub</a>
+            </li>
+            <li>
+              <h3>Kickstarter Success Analysis</h3>
+              <p>Developed a launch-time classification model and used clustering to identify distinct project profiles.</p>
+              <p class="meta"><span>Machine learning</span></p>
+              <a class="proj-link" href="https://github.com/EvaXZhang/kickstarter-success-prediction" target="_blank" rel="noopener">View code on GitHub</a>
+            </li>
+            <li>
+              <h3>Best Timetable Generator</h3>
+              <p>Built an optimization tool that generates conflict-free schedules from timetable data and student preferences.</p>
+              <p class="meta"><span>Optimization</span><span>Gurobi</span></p>
+              <a class="proj-link" href="https://github.com/EvaXZhang/Project_Best-Timetable-Generator-for-NTU-Students" target="_blank" rel="noopener">View code on GitHub</a>
+            </li>
+            <li>
+              <h3>Airbnb Pricing Analysis</h3>
+              <p>Evaluated regression, tree-based, and boosting models to identify key drivers of short-term rental prices.</p>
+              <p class="meta"><span>Predictive analytics</span></p>
+              <span class="note">Course project · report available on request</span>
+            </li>
+            <li>
+              <h3>Reddit &amp; Bitcoin Analysis</h3>
+              <p>Combined Reddit sentiment with market data to study relationships with short-term Bitcoin returns.</p>
+              <p class="meta"><span>Data engineering</span><span>Markets</span></p>
+              <span class="note">Course project · report available on request</span>
+            </li>
+            <li>
+              <h3>PwC Integration Project</h3>
+              <p>Analyzed market, competitive, and cultural factors and developed strategic integration recommendations.</p>
+              <p class="meta"><span>Finance</span><span>Strategy</span></p>
+              <span class="note">Course project · report available on request</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="experience">
+      <div class="wrap block-head">
+        <h2>Experience</h2>
+        <ul class="rows">
+          <li>
+            <time>Mar 2026 – Present</time>
+            <div>
+              <h3>Research Assistant, Prof. Han</h3>
+              <p class="org">McGill University · Montreal, QC</p>
+              <p>Clean and analyze AI-generated conversations and survey responses in Python, apply structured coding and reliability checks, and support text-based measures for statistical analysis.</p>
+            </div>
+          </li>
+          <li>
+            <time>May 2026 – Jun 2026</time>
+            <div>
+              <h3>Group Insurance Business Intern</h3>
+              <p class="org">CITIC-Prudential Life Insurance Company Limited · Tianjin, China</p>
+              <p>Built Excel reimbursement ledgers and reconciled five years of enrollment records, flagging discrepancies, employee changes, and missing supporting materials.</p>
+            </div>
+          </li>
+          <li>
+            <time>Sep 2025 – Mar 2026</time>
+            <div>
+              <h3>Undergraduate Research Assistant, Prof. Zavosh</h3>
+              <p class="org">McGill University, Integrated Management Student Fellowship · Montreal, QC</p>
+              <p>Studied corporate acquisitions, capital allocation, and managerial incentives, and standardized executive-level data collected from company filings and regulatory sources.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <div class="wrap block-head">
+        <h2>Education</h2>
+        <ul class="rows">
+          <li>
+            <time>Jul 2026 – Present</time>
+            <div>
+              <h3>Master of Management in Analytics</h3>
+              <p class="org">McGill University, Desautels Faculty of Management · Montreal, QC</p>
+            </div>
+          </li>
+          <li>
+            <time>Aug 2023 – May 2026</time>
+            <div>
+              <h3>Bachelor of Commerce</h3>
+              <p class="org">McGill University, Business Analytics and Finance · Montreal, QC</p>
+              <p>GPA: 3.87/4.00; Robert Bruce Scholarship (2025); Dean's Honour List.<br />
+              Relevant coursework: Probability, Business Statistics, Data Handling and Coding for Analytics, and Optimization.</p>
+            </div>
+          </li>
+          <li>
+            <time>Jan 2025 – May 2025</time>
+            <div>
+              <h3>Exchange Program</h3>
+              <p class="org">Nanyang Technological University, Nanyang Business School · Singapore</p>
+              <p>Exchange GPA: 4.72/5.00.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="wrap block-head">
+        <h2>Skills</h2>
+        <div class="skills">
+          <div><h3>Programming</h3><p>Python, SQL</p></div>
+          <div><h3>Libraries and tools</h3><p>Pandas, NumPy, PyTorch, NLTK, Matplotlib, Excel, Gurobi, AWS Bedrock, Streamlit, Docker</p></div>
+          <div><h3>Analytics</h3><p>Statistical Modeling, Machine Learning, Regression, Classification, NLP, Optimization</p></div>
+          <div><h3>Languages</h3><p>Mandarin (Native), English (Fluent), French (Intermediate)</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block contact" id="contact">
+      <div class="wrap block-head">
+        <h2>Contact</h2>
+        <div>
+          <p>I am interested in opportunities in data analytics, business intelligence, and operations analytics.</p>
+          <dl>
+            <dt>Email</dt><dd><a href="mailto:yawen0923qwq@gmail.com">yawen0923qwq@gmail.com</a></dd>
+            <dt>Phone</dt><dd><a href="tel:+15148060923">514-806-0923</a></dd>
+            <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/evelyn-zhang-2003-sep23/" target="_blank" rel="noopener">evelyn-zhang-2003-sep23</a></dd>
+            <dt>GitHub</dt><dd><a href="https://github.com/EvaXZhang" target="_blank" rel="noopener">EvaXZhang</a></dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Evelyn (Yawen) Zhang · Montreal</div>
+  </footer>
+</body>
 </html>
