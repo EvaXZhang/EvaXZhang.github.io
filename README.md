@@ -1,5 +1,3 @@
-Portfolio site template
+# Portfolio Website
 
-Generated with Claude Code
-
-This repository contains my portfolio website.
+This repository contains my portfolio website: https://evaxzhang.github.io
